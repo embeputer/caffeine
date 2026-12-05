@@ -12,6 +12,8 @@ enum FloatingAdmissionPolicy {
         case floatRule = "float rule"
         case fixedSize = "window is not resizable"
         case quickLook = "quick look preview"
+        case systemWindow = "system window"
+        case pictureInPicture = "picture in picture"
     }
 
     static func reason(isExcluded: Bool, isSizeSettable: Bool?,
@@ -23,10 +25,22 @@ enum FloatingAdmissionPolicy {
     /// Why a window floats on admission, or nil when it tiles. A rule
     /// decides before the size check, but a tile rule can't make a window
     /// HyprMac can't resize take a tile: that one still floats.
+    ///
+    /// Picture in picture floats even after a manual tile: the app resizes
+    /// it back and the next pass would fight it. A system window floats
+    /// over a tile rule, and a manual tile still wins, the way Never tile does.
     static func reason(rule: FloatingRuleVerdict?, isSizeSettable: Bool?,
-                       isQuickLookPanel: Bool = false) -> Reason? {
+                       isQuickLookPanel: Bool = false,
+                       builtin: BuiltinFloat.Kind? = nil,
+                       manuallyTiled: Bool = false) -> Reason? {
         // a preview always floats: it sizes itself to each file
         if isQuickLookPanel { return .quickLook }
+        if builtin == .pictureInPicture { return .pictureInPicture }
+        if manuallyTiled {
+            if isSizeSettable == false { return .fixedSize }
+            return nil
+        }
+        if builtin == .systemWindow { return .systemWindow }
         switch rule {
         case let .float(decider)?:
             return decider == nil ? .excludedApp : .floatRule
@@ -460,6 +474,16 @@ final class FloatingWindowController {
             if let frame = window.frame ?? stateCache.cachedWindows[window.windowID]?.frame {
                 focusBorder.flashError(around: frame, windowID: window.windowID,
                                        message: "Quick Look previews stay floating")
+            }
+            return
+        }
+        if wasFloating && BuiltinFloat.kind(bundleID: window.bundleID,
+                                            title: { window.title },
+                                            frame: window.frame ?? stateCache.cachedWindows[window.windowID]?.frame) == .pictureInPicture {
+            hyprLog(.notice, .floating, "float→tile refused: \(window.windowID) is picture in picture")
+            if let frame = window.frame ?? stateCache.cachedWindows[window.windowID]?.frame {
+                focusBorder.flashError(around: frame, windowID: window.windowID,
+                                       message: "Picture in Picture stays floating")
             }
             return
         }
@@ -1187,12 +1211,20 @@ final class FloatingWindowController {
     ) -> FloatingAdmissionPolicy.Reason? {
         let book = FloatingRuleBook(rules: floatingRules, excludedBundleIDs: excludedBundleIDs)
         // tiled by hand: Retile All keeps it tiled, whatever the rules say.
-        // floated by hand it goes back to tiling, as Retile All always did
-        let rule = manualChoices[window.windowID] == false ? nil : window.floatingVerdict(book)
+        // floated by hand it goes back to tiling, as Retile All always did.
+        // picture in picture is the exception: it never stays tiled.
+        let manuallyTiled = manualChoices[window.windowID] == false
+        let rule = manuallyTiled ? nil : window.floatingVerdict(book)
+        let builtin = BuiltinFloat.kind(
+            bundleID: window.bundleID,
+            title: { window.title },
+            frame: window.cachedFrame ?? window.frame)
         return FloatingAdmissionPolicy.reason(
             rule: rule,
             isSizeSettable: isWindowSizeSettable(window),
-            isQuickLookPanel: window.isQuickLookPanel
+            isQuickLookPanel: window.isQuickLookPanel,
+            builtin: builtin,
+            manuallyTiled: manuallyTiled
         )
     }
 

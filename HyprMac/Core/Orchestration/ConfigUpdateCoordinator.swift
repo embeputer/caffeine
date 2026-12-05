@@ -30,6 +30,7 @@ struct RuntimeConfigState: Equatable {
     let scratchpadTileByDefault: Bool
     let scratchpadRegionInset: CGFloat
     let doubleTapHyprTogglesCapsLock: Bool
+    let layoutStyle: LayoutStyle
 
     init(
         enabled: Bool, keybinds: [Keybind], hyprKey: HyprKey,
@@ -49,7 +50,8 @@ struct RuntimeConfigState: Equatable {
         dimInactiveWindows: Bool, dimIntensity: Double, chromeFadeDurationSec: Double,
         windowCornerRadius: CGFloat, scratchpadTileByDefault: Bool,
         scratchpadRegionInset: CGFloat,
-        doubleTapHyprTogglesCapsLock: Bool = UserConfigDefaults.doubleTapHyprTogglesCapsLock
+        doubleTapHyprTogglesCapsLock: Bool = UserConfigDefaults.doubleTapHyprTogglesCapsLock,
+        layoutStyle: LayoutStyle = UserConfigDefaults.layoutStyle
     ) {
         self.enabled = enabled
         self.keybinds = keybinds
@@ -78,6 +80,7 @@ struct RuntimeConfigState: Equatable {
         self.scratchpadTileByDefault = scratchpadTileByDefault
         self.scratchpadRegionInset = scratchpadRegionInset
         self.doubleTapHyprTogglesCapsLock = doubleTapHyprTogglesCapsLock
+        self.layoutStyle = layoutStyle
     }
 
     init(_ config: UserConfig) {
@@ -105,7 +108,8 @@ struct RuntimeConfigState: Equatable {
             windowCornerRadius: config.windowCornerRadius,
             scratchpadTileByDefault: config.scratchpadTileByDefault,
             scratchpadRegionInset: config.scratchpadRegionInset,
-            doubleTapHyprTogglesCapsLock: config.doubleTapHyprTogglesCapsLock)
+            doubleTapHyprTogglesCapsLock: config.doubleTapHyprTogglesCapsLock,
+            layoutStyle: config.layoutStyle)
     }
 }
 
@@ -150,6 +154,7 @@ final class ConfigUpdateCoordinator {
     var onScratchpadRegion: (CGFloat) -> Void = { _ in }
     var onScratchpadEntryMode: (Bool) -> Void = { _ in }
     var onDoubleTapCapsLock: (Bool) -> Void = { _ in }
+    var onLayoutStyle: (LayoutStyle) -> Void = { _ in }
 
     private var current: RuntimeConfigState
     private var observation: AnyCancellable?
@@ -228,6 +233,9 @@ final class ConfigUpdateCoordinator {
         }
         if next.doubleTapHyprTogglesCapsLock != previous.doubleTapHyprTogglesCapsLock {
             onDoubleTapCapsLock(next.doubleTapHyprTogglesCapsLock)
+        }
+        if next.layoutStyle != previous.layoutStyle {
+            onLayoutStyle(next.layoutStyle)
         }
     }
 }

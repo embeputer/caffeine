@@ -11,12 +11,33 @@ struct TilingSettingsView: View {
 
     var body: some View {
         VStack(spacing: HyprSpacing.lg) {
+            layoutCard
             gapsCard
             floatingCard
             rulesCard
             SectionResetFooter(title: "Reset Tiling to defaults",
-                               message: "Sets both gaps to \(Int(UserConfigDefaults.gapSize)) px, turns off Keep floating windows in front, and puts the rules back to the two defaults, FaceTime and System Settings floating. Rules you added are removed; a copy of your settings is kept beside config.json.") {
+                               message: "Sets both gaps to \(Int(UserConfigDefaults.gapSize)) px, uses Dwindle, keeps agent-opened apps off the tiles, turns off Keep floating windows in front, and puts the rules back to the two defaults, FaceTime and System Settings floating. Rules you added are removed; a copy of your settings is kept beside config.json.") {
                 config.resetToDefaults(.tiling)
+            }
+        }
+    }
+
+    private var layoutCard: some View {
+        SettingsCard("Layout") {
+            SettingsRow("Style", icon: "rectangle.split.3x1",
+                        subtitle: config.layoutStyle == .columns
+                            ? "New windows open as a column to the right of the focused one."
+                            : "New windows split the focused tile, Hyprland-style.") {
+                SettingsMenuPicker(
+                    options: LayoutStyle.allCases.map { (value: $0, label: $0.displayName) as (value: LayoutStyle, label: String)? },
+                    selection: $config.layoutStyle)
+            }
+            SettingsRow("Agent apps", icon: "cursorarrow.rays",
+                        subtitle: "A browser opened from another app floats here instead of resizing this workspace. Hypr+T tiles it.",
+                        divider: false) {
+                Toggle("", isOn: $config.isolateAgentWindows)
+                    .toggleStyle(HyprToggleStyle())
+                    .labelsHidden()
             }
         }
     }

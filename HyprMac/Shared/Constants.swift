@@ -3,6 +3,10 @@
 
 import AppKit
 
+enum ProductName {
+    static let display = "Caffeine"
+}
+
 enum Constants {
     static let workspaceCount = 10
     static let workspaceRange = 1...workspaceCount

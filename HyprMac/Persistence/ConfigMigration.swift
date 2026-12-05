@@ -13,7 +13,8 @@ enum ConfigMigration {
     /// Current on-disk schema version. Bump in lockstep with the
     /// migration code that handles the new shape.
     /// v2: Hypr+F became maximize.
-    static let currentVersion: Int = 2
+    /// v3: the shipped Hypr+Return Terminal launcher is gone.
+    static let currentVersion: Int = 3
 
     /// Schema version of a loaded `SavedConfig`. `nil` maps to v1 —
     /// the version when the field was introduced; every pre-existing
@@ -76,6 +77,16 @@ enum ConfigMigration {
         migrated[index] = Keybind(keyCode: old.keyCode, modifiers: old.modifiers,
                                   action: .toggleMaximize)
         return migrated
+    }
+
+    /// The shipped Hypr+Return binding launched Terminal. Drop that one
+    /// binding on configs from before v3. A Terminal launcher on any other
+    /// chord is the user's and stays.
+    static func removeDefaultTerminalLaunch(_ saved: [Keybind], fromVersion version: Int) -> [Keybind] {
+        guard version < 3 else { return saved }
+        let shipped = Keybind(keyCode: UInt16(kVK_Return), modifiers: .hypr,
+                              action: .launchApp(bundleID: "com.apple.Terminal"))
+        return saved.filter { $0 != shipped }
     }
 
     /// Resolve monitor config, preferring the local file and falling

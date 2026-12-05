@@ -25,6 +25,10 @@ import Cocoa
 ///
 /// Threading: main-thread only.
 final class ActionDispatcher {
+    /// Agent-driven browsers stay off the tiled layout. WindowManager feeds it
+    /// activations; admission reads it when a new window is placed.
+    let agentQuarantine = AgentQuarantine()
+
     /// Ids that must not count as occupancy when admitting new windows.
     /// a closed-but-app-alive ghost holds no tile slot, while a minimized,
     /// Cmd-H'd, or AX-unreadable window still does — it can come back.
@@ -787,6 +791,9 @@ final class ActionDispatcher {
                         "window rule: \(window.bundleID ?? "?") (\(window.windowID))\(reopened) pinned to ws\(pinned)")
                 workspace = pinned
                 openedOn[window.windowID] = screenWorkspace
+            } else if agentQuarantine.shouldQuarantine(bundleID: window.bundleID) {
+                stateCache.setFloating(true, window: window)
+                hyprLog(.notice, .orchestration, "agent quarantine: '\(window.title ?? "?")' (\(window.windowID)) stays floating on ws\(screenWorkspace)")
             }
             if let index = groups.firstIndex(where: { $0.workspace == workspace }) {
                 groups[index].windows.append(window)

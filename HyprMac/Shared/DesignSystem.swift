@@ -26,17 +26,15 @@ extension Color {
     static let hyprCyan = Color(nsColor: .hyprCyan)
     static let hyprMagenta = Color(nsColor: .hyprMagenta)
 
-    // settings chassis for redesigned screens: navy in dark mode, pale
-    // blue-gray with navy text in light. the old screens keep the system
-    // tokens above until their turn
-    static let settingsBackground = Color(nsColor: .settingsNavy(dark: 0x0B1020, light: 0xF3F5FA))
-    static let settingsSidebar    = Color(nsColor: .settingsNavy(dark: 0x0E1428, light: 0xE9EDF6))
-    static let settingsSurface    = Color(nsColor: .settingsNavy(dark: 0x141B35, light: 0xFFFFFF))
-    static let settingsRaised     = Color(nsColor: .settingsNavy(dark: 0x1C2546, light: 0xEEF1F8))
-    static let settingsHairline   = Color(nsColor: .settingsNavy(dark: 0x283258, light: 0xD9DEEB))
-    static let settingsText       = Color(nsColor: .settingsNavy(dark: 0xE8EBF7, light: 0x141A31))
-    static let settingsTextMuted  = Color(nsColor: .settingsNavy(dark: 0x9AA3C7, light: 0x56607F))
-    static let settingsTextFaint  = Color(nsColor: .settingsNavy(dark: 0x6A7398, light: 0x8A92AE))
+    // settings follow the system window, the way System Settings does
+    static let settingsBackground = Color(nsColor: .windowBackgroundColor)
+    static let settingsSidebar    = Color(nsColor: .underPageBackgroundColor)
+    static let settingsSurface    = Color(nsColor: .controlBackgroundColor)
+    static let settingsRaised     = Color(nsColor: .controlBackgroundColor)
+    static let settingsHairline   = Color(nsColor: .separatorColor)
+    static let settingsText       = Color(nsColor: .labelColor)
+    static let settingsTextMuted  = Color(nsColor: .secondaryLabelColor)
+    static let settingsTextFaint  = Color(nsColor: .tertiaryLabelColor)
 
     // overlay accents: the user's one accent when set, else the brand pair.
     // read per draw, so views observing UserConfig pick up a change at once

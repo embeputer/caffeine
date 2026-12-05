@@ -297,7 +297,7 @@ struct AccessibilityDragHelperView: View {
                 Image(systemName: "arrow.up")
                     .font(.system(size: 10, weight: .bold))
                     .foregroundStyle(TutorialStageColor.cyan)
-                Text("Drag HyprMac to the list above")
+                Text("Drag \(ProductName.display) to the list above")
                     .font(.system(size: 12.5, weight: .semibold))
                     .foregroundStyle(TutorialStageColor.text)
                     .fixedSize()

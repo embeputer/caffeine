@@ -63,7 +63,7 @@ struct AccessStepView: View {
             showsRail: !standalone
         ) {
             VStack(spacing: 0) {
-                Text(model.granted ? "HyprMac can manage your windows" : "Let HyprMac move your windows")
+                Text(model.granted ? "\(ProductName.display) can manage your windows" : "Let \(ProductName.display) move your windows")
                     .font(.system(size: 30, weight: .semibold))
                     .foregroundStyle(TutorialStageColor.text)
                 Text("Tiling moves and resizes other apps’ windows. macOS allows that only for apps in its Accessibility list. HyprMac starts the moment it’s there, with no restart.")

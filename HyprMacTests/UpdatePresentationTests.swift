@@ -35,7 +35,7 @@ final class UpdatePresentationTests: XCTestCase {
         for canCheck in [true, false] {
             let row = UpdatePresentation.sidebarRow(for: .ready(version: "0.27.0"), canCheckForUpdates: canCheck)
             XCTAssertEqual(row.title, "Restart to Update")
-            XCTAssertEqual(row.detail, "HyprMac 0.27.0 is ready to install")
+            XCTAssertEqual(row.detail, "\(ProductName.display) 0.27.0 is ready to install")
             XCTAssertTrue(row.highlighted)
             XCTAssertTrue(row.enabled)
         }
@@ -44,7 +44,7 @@ final class UpdatePresentationTests: XCTestCase {
     func testAvailableUpdateShowsTheWindowAction() {
         let row = UpdatePresentation.sidebarRow(for: .available(version: "0.27.0"), canCheckForUpdates: true)
         XCTAssertEqual(row.title, "Show Update")
-        XCTAssertEqual(row.detail, "HyprMac 0.27.0 is available")
+        XCTAssertEqual(row.detail, "\(ProductName.display) 0.27.0 is available")
         XCTAssertTrue(row.highlighted)
         XCTAssertTrue(row.enabled)
     }

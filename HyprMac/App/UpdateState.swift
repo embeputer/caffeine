@@ -164,10 +164,10 @@ enum UpdatePresentation {
             return SidebarRow(title: "Check for Updates", detail: canCheckForUpdates ? nil : "Checking…",
                               icon: "arrow.down.circle", highlighted: false, enabled: enabled)
         case .available(let version):
-            return SidebarRow(title: "Show Update", detail: "HyprMac \(version) is available",
+            return SidebarRow(title: "Show Update", detail: "\(ProductName.display) \(version) is available",
                               icon: "arrow.down.circle.fill", highlighted: true, enabled: enabled)
         case .ready(let version):
-            return SidebarRow(title: "Restart to Update", detail: "HyprMac \(version) is ready to install",
+            return SidebarRow(title: "Restart to Update", detail: "\(ProductName.display) \(version) is ready to install",
                               icon: "arrow.clockwise.circle.fill", highlighted: true, enabled: enabled)
         }
     }

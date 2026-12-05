@@ -144,10 +144,6 @@ extension Keybind {
         binds.append(Keybind(keyCode: UInt16(kVK_ANSI_Grave), modifiers: .hypr,
                              action: .focusMenuBar))
 
-        // hypr + enter: launch terminal
-        binds.append(Keybind(keyCode: UInt16(kVK_Return), modifiers: .hypr,
-                             action: .launchApp(bundleID: "com.apple.Terminal")))
-
         return binds
     }()
 }
