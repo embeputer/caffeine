@@ -12,8 +12,10 @@
     <string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
     <key>CFBundleInfoDictionaryVersion</key>
     <string>6.0</string>
+    <key>CFBundleDisplayName</key>
+    <string>Caffeine</string>
     <key>CFBundleName</key>
-    <string>$(PRODUCT_NAME)</string>
+    <string>Caffeine</string>
     <key>CFBundlePackageType</key>
     <string>APPL</string>
     <key>CFBundleShortVersionString</key>
@@ -38,7 +40,7 @@
     <key>LSMinimumSystemVersion</key>
     <string>$(MACOSX_DEPLOYMENT_TARGET)</string>
     <key>NSAccessibilityUsageDescription</key>
-    <string>HyprMac needs accessibility access for window management and keyboard shortcuts.</string>
+    <string>Caffeine needs accessibility access for window management and keyboard shortcuts.</string>
     <key>NSMainStoryboardFile</key>
     <string></string>
     <key>SUAutomaticallyUpdate</key>

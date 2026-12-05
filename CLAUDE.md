@@ -1,6 +1,6 @@
 # HyprMac
 
-Tiling window manager for macOS, inspired by Hyprland. It is an unsandboxed Swift/SwiftUI menu
+The app's user-facing name is Caffeine. It is a tiling window manager for macOS, inspired by Hyprland, with a switchable column layout. It is an unsandboxed Swift/SwiftUI menu
 bar app built on Accessibility plus private SkyLight APIs, so SIP stays on. The Hypr key is
 Caps Lock by default (remapped to F18 through `hidutil`). It has BSP dwindle tiling, 10
 workspaces with home monitors, a floating scratchpad layer, and multi-monitor support.

@@ -917,6 +917,8 @@ struct SavedConfig: Codable {
     var animateFocusIndicator: Bool? = nil
     var focusBorderFlash: Bool? = nil
     var doubleTapHyprTogglesCapsLock: Bool? = nil
+    var layoutStyle: LayoutStyle? = nil
+    var isolateAgentWindows: Bool? = nil
 }
 
 // MARK: - per-keybind decode tolerance
@@ -953,6 +955,8 @@ extension SavedConfig {
         case animateFocusIndicator
         case focusBorderFlash
         case doubleTapHyprTogglesCapsLock
+        case layoutStyle
+        case isolateAgentWindows
     }
 
     init(from decoder: Decoder) throws {
@@ -1029,6 +1033,8 @@ extension SavedConfig {
         self.animateFocusIndicator = Self.tolerant(c, .animateFocusIndicator)
         self.focusBorderFlash = Self.tolerant(c, .focusBorderFlash)
         self.doubleTapHyprTogglesCapsLock = Self.tolerant(c, .doubleTapHyprTogglesCapsLock)
+        self.layoutStyle = Self.tolerant(c, .layoutStyle)
+        self.isolateAgentWindows = Self.tolerant(c, .isolateAgentWindows)
     }
 
     // keys "1"…"10" with a non-empty name; anything else is dropped, so a

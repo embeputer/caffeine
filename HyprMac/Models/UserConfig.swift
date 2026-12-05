@@ -35,6 +35,14 @@ class UserConfig: ObservableObject {
     @Published var gapSize: CGFloat {
         didSet { persistRuntimeChange() }
     }
+    /// Dwindle, or columns that open to the right of the focused window.
+    @Published var layoutStyle: LayoutStyle {
+        didSet { persistRuntimeChange() }
+    }
+    /// Windows an agent app opens stay floating and do not change the workspace.
+    @Published var isolateAgentWindows: Bool {
+        didSet { persistRuntimeChange() }
+    }
     @Published var outerPadding: CGFloat {
         didSet { persistRuntimeChange() }
     }
@@ -345,6 +353,8 @@ class UserConfig: ObservableObject {
                                                  fromVersion: ConfigMigration.schemaVersion(of: saved))
             self.gapSize = saved.gapSize
             self.outerPadding = saved.outerPadding
+            self.layoutStyle = saved.layoutStyle ?? UserConfigDefaults.layoutStyle
+            self.isolateAgentWindows = saved.isolateAgentWindows ?? UserConfigDefaults.isolateAgentWindows
             self.enabled = saved.enabled
             self.focusFollowsMouse = saved.focusFollowsMouse ?? UserConfigDefaults.focusFollowsMouse
             self.keepCursorOnWorkspaceSwitch = saved.keepCursorOnWorkspaceSwitch ?? UserConfigDefaults.keepCursorOnWorkspaceSwitch
@@ -382,6 +392,8 @@ class UserConfig: ObservableObject {
             self.keybinds = Keybind.defaults
             self.gapSize = UserConfigDefaults.gapSize
             self.outerPadding = UserConfigDefaults.outerPadding
+            self.layoutStyle = UserConfigDefaults.layoutStyle
+            self.isolateAgentWindows = UserConfigDefaults.isolateAgentWindows
             self.enabled = UserConfigDefaults.enabled
             self.focusFollowsMouse = UserConfigDefaults.focusFollowsMouse
             self.keepCursorOnWorkspaceSwitch = UserConfigDefaults.keepCursorOnWorkspaceSwitch
@@ -463,7 +475,8 @@ class UserConfig: ObservableObject {
                                  fromVersion version: Int = ConfigMigration.currentVersion) -> [Keybind] {
         let toggleMigrated = ConfigMigration.migrateToggleFloating(saved: saved)
         let floatingMigrated = ConfigMigration.migrateFocusFloating(saved: toggleMigrated)
-        let saved = ConfigMigration.migrateHyprFToMaximize(saved: floatingMigrated, fromVersion: version)
+        let maximized = ConfigMigration.migrateHyprFToMaximize(saved: floatingMigrated, fromVersion: version)
+        let saved = ConfigMigration.removeDefaultTerminalLaunch(maximized, fromVersion: version)
         let savedActions = Set(saved.map { "\($0.action)" })
         let takenChords = Set(saved.map { "\($0.modifiers.rawValue)-\($0.keyCode)" })
         var merged = saved
@@ -531,6 +544,8 @@ class UserConfig: ObservableObject {
             version: ConfigMigration.currentVersion,
             keybinds: keybinds, gapSize: gapSize,
             outerPadding: outerPadding, enabled: enabled,
+            layoutStyle: layoutStyle,
+            isolateAgentWindows: isolateAgentWindows,
             focusFollowsMouse: focusFollowsMouse,
             hyprKey: hyprKey,
             excludedBundleIDs: Array(excludedBundleIDs),
@@ -574,6 +589,8 @@ class UserConfig: ObservableObject {
         keybinds = Keybind.defaults
         gapSize = UserConfigDefaults.gapSize
         outerPadding = UserConfigDefaults.outerPadding
+        layoutStyle = UserConfigDefaults.layoutStyle
+        isolateAgentWindows = UserConfigDefaults.isolateAgentWindows
         enabled = UserConfigDefaults.enabled
         focusFollowsMouse = UserConfigDefaults.focusFollowsMouse
         keepCursorOnWorkspaceSwitch = UserConfigDefaults.keepCursorOnWorkspaceSwitch
@@ -678,6 +695,8 @@ class UserConfig: ObservableObject {
         case .tiling:
             gapSize = UserConfigDefaults.gapSize
             outerPadding = UserConfigDefaults.outerPadding
+            layoutStyle = UserConfigDefaults.layoutStyle
+            isolateAgentWindows = UserConfigDefaults.isolateAgentWindows
             excludedBundleIDs = Set(Self.defaultExcludedBundleIDs)
             floatingRules = []
             keepFloatingWindowsInFront = UserConfigDefaults.keepFloatingWindowsInFront
@@ -762,6 +781,8 @@ class UserConfig: ObservableObject {
                                                  fromVersion: ConfigMigration.schemaVersion(of: saved))
         gapSize = saved.gapSize
         outerPadding = saved.outerPadding
+        layoutStyle = saved.layoutStyle ?? UserConfigDefaults.layoutStyle
+        isolateAgentWindows = saved.isolateAgentWindows ?? UserConfigDefaults.isolateAgentWindows
         enabled = saved.enabled
         focusFollowsMouse = saved.focusFollowsMouse ?? UserConfigDefaults.focusFollowsMouse
         keepCursorOnWorkspaceSwitch = saved.keepCursorOnWorkspaceSwitch ?? UserConfigDefaults.keepCursorOnWorkspaceSwitch

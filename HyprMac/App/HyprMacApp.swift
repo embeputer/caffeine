@@ -65,7 +65,7 @@ struct HyprMacApp: App {
         }
         .menuBarExtraStyle(.window)
 
-        Window("HyprMac Settings", id: "settings") {
+        Window("\(ProductName.display) Settings", id: "settings") {
             #if HYPRMAC_DEBUG_VARIANT
             SettingsView(showTutorial: { appDelegate.showTutorial() })
             #else

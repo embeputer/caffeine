@@ -108,7 +108,7 @@ struct HyprLockup: View {
     var body: some View {
         HStack(spacing: markSize * 0.22) {
             HyprMark(size: markSize)
-            Text("HyprMac")
+            Text(ProductName.display)
                 .font(.system(size: markSize * 1.0723, weight: .semibold))
                 .tracking(-0.01 * markSize * 1.0723)
                 .foregroundStyle(Color.hyprTextPrimary)
@@ -117,11 +117,11 @@ struct HyprLockup: View {
                 .offset(y: -markSize * 0.026)
         }
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel("HyprMac")
+        .accessibilityLabel(ProductName.display)
     }
 }
 
-/// The stacked lockup: the mark with "HyprMac" centred underneath, for
+/// The stacked lockup: the mark with the product name centred underneath, for
 /// square-ish spots like the settings sidebar header.
 struct HyprStackedLockup: View {
     var markSize: CGFloat = 64
@@ -129,7 +129,7 @@ struct HyprStackedLockup: View {
     var body: some View {
         VStack(spacing: markSize * 0.14) {
             HyprMark(size: markSize)
-            Text("HyprMac")
+            Text(ProductName.display)
                 .font(.system(size: markSize * 0.34, weight: .semibold))
                 .tracking(-0.01 * markSize * 0.34)
                 .foregroundStyle(Color.hyprTextPrimary)
@@ -137,7 +137,7 @@ struct HyprStackedLockup: View {
                 .fixedSize()
         }
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel("HyprMac")
+        .accessibilityLabel(ProductName.display)
     }
 }
 

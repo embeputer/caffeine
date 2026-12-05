@@ -252,4 +252,73 @@ struct LayoutEngine {
         }
         return true
     }
+
+    /// Column layout. The new window becomes the column to the right of the
+    /// focused column. A column is one window, or a vertical stack made with
+    /// the split toggle. Returns false when the new leaf would pass `maxDepth`.
+    @discardableResult
+    func insertColumn(_ window: HyprWindow, into tree: BSPTree, maxDepth: Int,
+                      preferringTenant: CGWindowID?) -> Bool {
+        if tree.root.isEmpty {
+            tree.root.window = window
+            return true
+        }
+        let anchor = preferringTenant.flatMap { Self.leaf(holding: $0, in: tree.root) }
+            ?? tree.root.allLeavesRightToLeft().first
+        guard let anchor else {
+            tree.root.window = window
+            return true
+        }
+        let column = Self.columnRoot(of: anchor)
+        guard Self.deepest(column) + 1 <= maxDepth else { return false }
+        if column.isLeaf {
+            column.insert(window)
+            column.splitOverride = .horizontal
+            column.splitOverrideIsAutomatic = true
+            return true
+        }
+        Self.spliceColumn(after: column, window: window, tree: tree)
+        return true
+    }
+
+    private static func leaf(holding windowID: CGWindowID, in node: BSPNode) -> BSPNode? {
+        if node.window?.windowID == windowID { return node }
+        if let left = node.left, let found = leaf(holding: windowID, in: left) { return found }
+        if let right = node.right { return leaf(holding: windowID, in: right) }
+        return nil
+    }
+
+    /// The column that contains `leaf`: walk through vertical parents and
+    /// stop at a horizontal split, which is the boundary between columns.
+    private static func columnRoot(of leaf: BSPNode) -> BSPNode {
+        var node = leaf
+        while let parent = node.parent, parent.splitOverride == .vertical {
+            node = parent
+        }
+        return node
+    }
+
+    private static func deepest(_ node: BSPNode) -> Int {
+        if node.isLeaf { return node.depth }
+        return max(node.left.map(deepest) ?? node.depth, node.right.map(deepest) ?? node.depth)
+    }
+
+    /// Put `window` in a new column immediately to the right of `column`.
+    private static func spliceColumn(after column: BSPNode, window: HyprWindow, tree: BSPTree) {
+        let wrapper = BSPNode()
+        let newbie = BSPNode(window: window)
+        wrapper.left = column
+        wrapper.right = newbie
+        wrapper.splitOverride = .horizontal
+        wrapper.splitOverrideIsAutomatic = true
+        if let parent = column.parent {
+            if parent.left === column { parent.left = wrapper }
+            else { parent.right = wrapper }
+            wrapper.parent = parent
+        } else {
+            tree.root = wrapper
+        }
+        column.parent = wrapper
+        newbie.parent = wrapper
+    }
 }

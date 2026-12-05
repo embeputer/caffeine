@@ -75,10 +75,10 @@ struct GeneralSettingsView: View {
             SettingsRow("Accessibility access", icon: accessibilityGranted ? "checkmark.shield" : "exclamationmark.shield",
                         tint: accessibilityGranted ? .hyprCyan : .hyprMagenta,
                         subtitle: accessibilityGranted
-                            ? "Lets HyprMac move and resize windows."
+                            ? "Lets \(ProductName.display) move and resize windows."
                             : waitingForGrant
-                            ? "Drag HyprMac from the panel into the list in System Settings."
-                            : "Required. HyprMac can't move windows without it.",
+                            ? "Drag \(ProductName.display) from the panel into the list in System Settings."
+                            : "Required. \(ProductName.display) can't move windows without it.",
                         divider: false) {
                 if accessibilityGranted {
                     SettingsStatusPill(text: "GRANTED")

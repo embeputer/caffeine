@@ -43,7 +43,7 @@ struct SettingsView: View {
             HStack(spacing: HyprSpacing.sm) {
                 HyprMark(size: 28)
                 VStack(alignment: .leading, spacing: 1) {
-                    Text("HyprMac")
+                    Text(ProductName.display)
                         .font(.system(size: 13, weight: .semibold))
                         .foregroundStyle(Color.settingsText)
                     HStack(spacing: 5) {
@@ -265,6 +265,8 @@ enum SettingsSearchIndex {
         .init(title: "App launchers", keywords: "launch open app shortcut", section: .keys),
         .init(title: "Commands", keywords: "run command shell script", section: .keys),
         // tiling
+        .init(title: "Layout style", keywords: "dwindle columns niri hyprland scroll", section: .tiling),
+        .init(title: "Agent apps", keywords: "computer use cursor claude browser quarantine float", section: .tiling),
         .init(title: "Gap between windows", keywords: "gaps inner spacing", section: .tiling),
         .init(title: "Gap at screen edges", keywords: "gaps outer padding margin", section: .tiling),
         .init(title: "Keep floating windows in front", keywords: "floater on top above stand-in screen recording permission", section: .tiling),
@@ -373,15 +375,12 @@ private struct SidebarItem: View {
         Button(action: onTap) {
             HStack(spacing: HyprSpacing.sm + 2) {
                 Capsule()
-                    .fill(isActive
-                          ? AnyShapeStyle(LinearGradient(colors: [.hyprMagenta, .hyprCyan],
-                                                         startPoint: .top, endPoint: .bottom))
-                          : AnyShapeStyle(Color.clear))
+                    .fill(isActive ? AnyShapeStyle(Color.accentColor) : AnyShapeStyle(Color.clear))
                     .frame(width: 3, height: 18)
 
                 Image(systemName: section.icon)
                     .font(.system(size: 12.5, weight: .medium))
-                    .foregroundStyle(isActive ? Color.hyprCyan : Color.settingsTextMuted)
+                    .foregroundStyle(isActive ? Color.accentColor : Color.settingsTextMuted)
                     .frame(width: 18)
 
                 Text(section.label)
