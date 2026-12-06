@@ -213,6 +213,9 @@ class TilingEngine {
 
     /// Gap between adjacent tiles, in pixels. Default from
     /// `TilingConfig.defaultGap`; runtime-tunable from the settings UI.
+    /// Dwindle splits the focused tile. Columns open a new column to its right.
+    var layoutStyle: LayoutStyle = .dwindle
+
     var gapSize: CGFloat = TilingConfig.defaultGap {
         didSet { if gapSize != oldValue { beginLayoutGeneration() } }
     }
@@ -329,6 +332,13 @@ class TilingEngine {
         self.displayManager = displayManager
         self.frameSizingIOFactory = frameSizingIOFactory
         self.tiledDragDisplayID = tiledDragDisplayID
+    }
+
+    /// Drop every tree so the next tile rebuilds it in `layoutStyle`.
+    /// Slot memory would otherwise put the old dwindle shape back.
+    func discardAllTrees() {
+        for key in Array(trees.keys) { dropTree(key) }
+        slotMemory.removeAll()
     }
 
     /// A key's marks describe its tree, so they go when the tree does.
@@ -2395,6 +2405,10 @@ class TilingEngine {
                                     skippingTenants: Set<CGWindowID> = [],
                                     splitting target: CGWindowID? = nil) -> Bool {
         logDeclaredLimitsAtFirstPass(window)
+        if layoutStyle == .columns {
+            return layoutEngine.insertColumn(window, into: tree, maxDepth: maxDepth,
+                                             preferringTenant: target)
+        }
         return layoutEngine.smartInsertFitting(window, into: tree, maxDepth: maxDepth,
                                         rect: rect, skippingTenants: skippingTenants,
                                         preferringTenant: target,

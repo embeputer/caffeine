@@ -407,6 +407,13 @@ final class ConfigMigrationTests: XCTestCase {
 
     func testHyprFOnTheOldActionIsAChoiceAtV2() {
         XCTAssertEqual(ConfigMigration.migrateHyprFToMaximize(saved: [oldHyprF], fromVersion: 2), [oldHyprF])
+        let terminal = Keybind(keyCode: 36, modifiers: .hypr,
+                               action: .launchApp(bundleID: "com.apple.Terminal"))
+        let customTerminal = Keybind(keyCode: 17, modifiers: .hypr,
+                                     action: .launchApp(bundleID: "com.apple.Terminal"))
+        XCTAssertEqual(ConfigMigration.removeDefaultTerminalLaunch([terminal, customTerminal], fromVersion: 2),
+                       [customTerminal])
+        XCTAssertEqual(ConfigMigration.removeDefaultTerminalLaunch([terminal], fromVersion: 3), [terminal])
     }
 
     func testHyprFMigrationLeavesCustomBindingsAlone() {

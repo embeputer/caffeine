@@ -423,4 +423,23 @@ final class LayoutEngineTests: XCTestCase {
                                                preferringTenant: 1, minimumSize: zeroMins))
         XCTAssertEqual(sibling(of: 4, in: tree), 3)
     }
+
+    func testColumnInsertOpensANewColumnToTheRight() {
+        let tree = BSPTree()
+        XCTAssertTrue(layout.insertColumn(makeWindow(id: 1), into: tree, maxDepth: 4, preferringTenant: nil))
+        XCTAssertTrue(layout.insertColumn(makeWindow(id: 2), into: tree, maxDepth: 4, preferringTenant: 1))
+        XCTAssertTrue(layout.insertColumn(makeWindow(id: 3), into: tree, maxDepth: 4, preferringTenant: 2))
+        XCTAssertEqual(tree.allWindows.map(\.windowID), [1, 2, 3])
+        XCTAssertEqual(tree.root.splitOverride, .horizontal)
+        XCTAssertEqual(tree.root.right?.splitOverride, .horizontal)
+        XCTAssertNotEqual(tree.root.splitOverride, .vertical)
+    }
+
+    func testColumnInsertRefusesPastMaxDepth() {
+        let tree = BSPTree()
+        XCTAssertTrue(layout.insertColumn(makeWindow(id: 1), into: tree, maxDepth: 1, preferringTenant: nil))
+        XCTAssertTrue(layout.insertColumn(makeWindow(id: 2), into: tree, maxDepth: 1, preferringTenant: 1))
+        XCTAssertFalse(layout.insertColumn(makeWindow(id: 3), into: tree, maxDepth: 1, preferringTenant: 2))
+        XCTAssertEqual(tree.allWindows.map(\.windowID), [1, 2])
+    }
 }

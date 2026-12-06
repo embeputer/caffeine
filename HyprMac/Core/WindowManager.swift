@@ -924,6 +924,13 @@ class WindowManager {
             self.tilingEngine.outerPadding = padding
             if self.isRunning { self.retile() }
         }
+        coordinator.onLayoutStyle = { [weak self] style in
+            guard let self else { return }
+            self.tilingEngine.layoutStyle = style
+            self.tilingEngine.discardAllTrees()
+            if self.isRunning { self.tileAllVisibleSpaces() }
+            hyprLog(.notice, .lifecycle, "layout style \(style.rawValue)")
+        }
         coordinator.onMaximumSplits = { [weak self] splits in
             guard let self else { return }
             self.tilingEngine.maxSplitsPerMonitor = splits
@@ -1113,6 +1120,10 @@ class WindowManager {
 
         tilingEngine.gapSize = config.gapSize
         tilingEngine.outerPadding = config.outerPadding
+        tilingEngine.layoutStyle = config.layoutStyle
+        actionDispatcher.agentQuarantine.isEnabled = { [weak self] in
+            self?.config.isolateAgentWindows ?? true
+        }
         tilingEngine.maxSplitsPerMonitor = config.maxSplitsPerMonitor
         tilingEngine.outerPaddingPerMonitor = config.outerPaddingPerMonitor
         scratchpad.tiledRegionInset = config.scratchpadRegionInset
@@ -3815,7 +3826,9 @@ class WindowManager {
     ///    windows after a brief settle so they stay visually on top.
     @objc private func appDidActivate(_ notification: Notification) {
         // suppress FFM while dock popups (downloads, stacks) are open
+        var agentHandoff = false
         if let app = notification.userInfo?[NSWorkspace.applicationUserInfoKey] as? NSRunningApplication {
+            agentHandoff = actionDispatcher.agentQuarantine.noteActivation(of: app.bundleIdentifier)
             let isDock = (app.bundleIdentifier == "com.apple.dock")
             mouseTracker.dockIsActive = isDock
             if isDock {
@@ -3848,7 +3861,7 @@ class WindowManager {
         }
 
         // dock-click workspace switch — only when NOT suppressed by FFM/switch/raise
-        if !causedByHyprMac && !suppressions.isSuppressed(.activationSwitch) {
+        if !causedByHyprMac && !agentHandoff && !suppressions.isSuppressed(.activationSwitch) {
             if let app = notification.userInfo?[NSWorkspace.applicationUserInfoKey] as? NSRunningApplication {
                 let pid = app.processIdentifier
                 let visibleWorkspaces = Set(workspaceManager.monitorWorkspace.values)
@@ -4023,6 +4036,7 @@ class WindowManager {
     /// open its first window before discovery runs.
     @objc private func appDidLaunch(_ notification: Notification) {
         if let app = notification.userInfo?[NSWorkspace.applicationUserInfoKey] as? NSRunningApplication {
+            actionDispatcher.agentQuarantine.noteLaunch(of: app.bundleIdentifier)
             // wire up event-driven discovery for the new app. attach is
             // idempotent and retries once if the app isn't AX-ready yet.
             axNotifications.attach(pid: app.processIdentifier)

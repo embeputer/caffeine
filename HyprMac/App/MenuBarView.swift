@@ -43,7 +43,7 @@ struct MenuBarView: View {
         if config.enabled, let info = menuBarState.focusedWindowRule {
             HyprPanel("Focused window: \(info.appName)") {
                 VStack(spacing: 1) {
-                    Text(info.currentRule ?? "No rule: HyprMac decides")
+                    Text(info.currentRule ?? "No rule: \(ProductName.display) decides")
                         .font(.hyprMonoXs)
                         .foregroundStyle(Color.hyprTextTertiary)
                         .lineLimit(1)
@@ -224,7 +224,7 @@ struct MenuBarView: View {
                 .fill(Color.hyprSeparator)
                 .frame(height: 0.5)
                 .padding(.vertical, HyprSpacing.xs)
-            MenuBarRow("Quit HyprMac", icon: "power", destructive: true) {
+            MenuBarRow("Quit \(ProductName.display)", icon: "power", destructive: true) {
                 NSApp.terminate(nil)
             }
         }
@@ -479,8 +479,8 @@ enum MenuBarPresentation {
     /// The line under that title in Settings → General → Updates.
     static func managedUpdatesHint(nixInstall: Bool) -> String {
         nixInstall
-            ? "Update HyprMac through Nix."
-            : "To turn the in-app updater back on, run this in Terminal, then quit and reopen HyprMac."
+            ? "Update \(ProductName.display) through Nix."
+            : "To turn the in-app updater back on, run this in Terminal, then quit and reopen \(ProductName.display)."
     }
 
     /// The command that clears the defaults key. nil for a Nix install,
@@ -492,8 +492,8 @@ enum MenuBarPresentation {
     /// Tooltip for the menu bar item's update dot.
     static func updateHelp(for notice: UpdateNotice) -> String {
         switch notice {
-        case .available(let version): return "HyprMac \(version) is available"
-        case .ready(let version): return "HyprMac \(version) is ready to install"
+        case .available(let version): return "\(ProductName.display) \(version) is available"
+        case .ready(let version): return "\(ProductName.display) \(version) is ready to install"
         }
     }
 

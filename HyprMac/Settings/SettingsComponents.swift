@@ -202,7 +202,7 @@ struct HyprAccentBadge: View {
 struct ReadOnlyConfigNotice: View {
     var body: some View {
         HyprPanel {
-            HyprRow("Managed outside HyprMac", icon: "lock.doc",
+            HyprRow("Managed outside \(ProductName.display)", icon: "lock.doc",
                     subtitle: "Changes here aren't saved. They last until the file reloads.",
                     divider: false) {
                 HyprChip("READ-ONLY")
@@ -225,7 +225,7 @@ struct HyprToggleStyle: ToggleStyle {
             ZStack(alignment: configuration.isOn ? .trailing : .leading) {
                 Capsule()
                     .fill(configuration.isOn
-                          ? Color.hyprCyan.opacity(0.85)
+                          ? Color.accentColor
                           : Color.hyprTextTertiary.opacity(0.30))
                     .frame(width: 36, height: 20)
                 Circle()
@@ -316,7 +316,7 @@ struct SettingsRow<Trailing: View, Detail: View>: View {
     @ViewBuilder let trailing: () -> Trailing
     @ViewBuilder let detail: () -> Detail
 
-    init(_ title: String, icon: String, tint: Color = .hyprCyan, subtitle: String? = nil,
+    init(_ title: String, icon: String, tint: Color = .accentColor, subtitle: String? = nil,
          divider: Bool = true,
          @ViewBuilder trailing: @escaping () -> Trailing,
          @ViewBuilder detail: @escaping () -> Detail) {
@@ -368,7 +368,7 @@ struct SettingsRow<Trailing: View, Detail: View>: View {
 }
 
 extension SettingsRow where Detail == EmptyView {
-    init(_ title: String, icon: String, tint: Color = .hyprCyan, subtitle: String? = nil,
+    init(_ title: String, icon: String, tint: Color = .accentColor, subtitle: String? = nil,
          divider: Bool = true, @ViewBuilder trailing: @escaping () -> Trailing) {
         self.init(title, icon: icon, tint: tint, subtitle: subtitle, divider: divider,
                   trailing: trailing, detail: { EmptyView() })
@@ -585,7 +585,7 @@ struct SettingsSlider: View {
             Slider(value: Binding(get: { value },
                                   set: { value = ($0 / step).rounded() * step }),
                    in: range)
-                .tint(.hyprCyan)
+                .tint(.accentColor)
                 .frame(width: width)
             Text(label(value))
                 .font(.hyprMonoSm)

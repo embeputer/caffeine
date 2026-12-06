@@ -8,8 +8,8 @@
 
 ### Tile your Mac from the keyboard.
 
-A keyboard-driven tiling window manager for macOS, inspired by [Hyprland](https://hyprland.org).<br>
-Windows tile themselves in a dwindle (BSP) layout. macOS 13+, Apple silicon and Intel, SIP stays on.<br>
+Caffeine is a keyboard-driven tiling window manager for macOS. It grew out of HyprMac.<br>
+Windows tile as dwindle splits or as columns, and you can switch. macOS 13+, Apple silicon and Intel, SIP stays on.<br>
 Free, open source, and the first real job your Caps Lock key has ever had.
 
 [![Latest release][badge-release]][releases]
@@ -89,7 +89,6 @@ The Hypr key is Caps Lock out of the box. Hold it like a modifier.
 | <kbd>Hypr</kbd> + <kbd>←</kbd> <kbd>→</kbd> <kbd>↑</kbd> <kbd>↓</kbd> | Move between windows |
 | <kbd>Hypr</kbd> + <kbd>Shift</kbd> + <kbd>←</kbd> <kbd>→</kbd> <kbd>↑</kbd> <kbd>↓</kbd> | Swap windows around |
 | <kbd>Hypr</kbd> + <kbd>1</kbd>–<kbd>9</kbd>, <kbd>0</kbd> | Jump to workspace 1–9, or 10 |
-| <kbd>Hypr</kbd> + <kbd>Return</kbd> | Open Terminal |
 | <kbd>Hypr</kbd> + <kbd>K</kbd> | Show every keybind |
 
 Most people have these down in a few minutes. Forgot one? <kbd>Hypr</kbd> + <kbd>K</kbd> lists
@@ -279,7 +278,6 @@ Everything below is configurable in Settings → Keys. The full reference lives 
 | `Hypr + O` | Show workspace overview |
 | `Hypr + Ctrl + S` / `Hypr + Ctrl + R` | Save / restore the layout for this display setup |
 | `Hypr + R` | Retile all spaces (also applies workspace pins) |
-| `Hypr + Return` | Launch or focus Terminal |
 | ``Hypr + ` `` | Warp the cursor to the menu bar |
 
 </details>

@@ -296,19 +296,19 @@ final class MenuBarPresentationTests: XCTestCase {
     // the Updates panel keeps the menu's wording; only the key can be undone
     func testTheManagedUpdatesPanelSaysHowToTurnTheUpdaterBackOn() {
         XCTAssertEqual(MenuBarPresentation.managedUpdatesHint(nixInstall: true),
-                       "Update HyprMac through Nix.")
+                       "Update \(ProductName.display) through Nix.")
         XCTAssertNil(MenuBarPresentation.updaterBackOnCommand(nixInstall: true))
         XCTAssertEqual(MenuBarPresentation.managedUpdatesHint(nixInstall: false),
-                       "To turn the in-app updater back on, run this in Terminal, then quit and reopen HyprMac.")
+                       "To turn the in-app updater back on, run this in Terminal, then quit and reopen \(ProductName.display).")
         XCTAssertEqual(MenuBarPresentation.updaterBackOnCommand(nixInstall: false),
                        "defaults delete com.zachgray.HyprMac HyprMacUpdatesManagedExternally")
     }
 
     func testTheMenuBarDotSaysWhatIsPending() {
         XCTAssertEqual(MenuBarPresentation.updateHelp(for: .available(version: "0.26.0")),
-                       "HyprMac 0.26.0 is available")
+                       "\(ProductName.display) 0.26.0 is available")
         XCTAssertEqual(MenuBarPresentation.updateHelp(for: .ready(version: "0.26.0")),
-                       "HyprMac 0.26.0 is ready to install")
+                       "\(ProductName.display) 0.26.0 is ready to install")
         XCTAssertEqual(UpdateNotice.ready(version: "0.26.0").version, "0.26.0")
     }
 

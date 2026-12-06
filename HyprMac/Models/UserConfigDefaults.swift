@@ -35,6 +35,8 @@ enum OverlayAppearance: String, Codable, CaseIterable, Identifiable {
 enum UserConfigDefaults {
     static let gapSize: CGFloat = 8
     static let outerPadding: CGFloat = 8
+    static let layoutStyle: LayoutStyle = .dwindle
+    static let isolateAgentWindows: Bool = true
     static let enabled: Bool = true
     static let focusFollowsMouse: Bool = true
     static let keepCursorOnWorkspaceSwitch: Bool = false
